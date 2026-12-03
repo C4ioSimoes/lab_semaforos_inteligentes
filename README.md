@@ -9,7 +9,7 @@
 ![Three.js](https://img.shields.io/badge/Three.js-3D-222222?logo=threedotjs&logoColor=white)
 ![Prolog](https://img.shields.io/badge/SWI--Prolog-L%C3%B3gica-B33B2E)
 
-[Objetivos](#objetivos-deste-projeto) · [Desempenho](#desempenho-medido) · [Paradigmas](#paradigmas-do-imperativo-à-orientação-a-objetos) · [Redes neurais](#redes-neurais-perceptron-e-adaline) · [Executar](#executar-localmente) · [Apresentação](docs/apresentacao/README.md) · [Entregas das disciplinas](docs/entregas.md)
+[Objetivos](#objetivos-deste-projeto) · [Desempenho](#desempenho-medido) · [Paradigmas](#paradigmas-do-imperativo-à-orientação-a-objetos) · [Redes neurais](#redes-neurais-perceptron-e-adaline) · [Executar](#executar-localmente) · [Entregas das disciplinas](docs/entregas.md)
 
 </div>
 
