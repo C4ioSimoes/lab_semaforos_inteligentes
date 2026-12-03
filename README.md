@@ -9,7 +9,7 @@
 ![Three.js](https://img.shields.io/badge/Three.js-3D-222222?logo=threedotjs&logoColor=white)
 ![Prolog](https://img.shields.io/badge/SWI--Prolog-L%C3%B3gica-B33B2E)
 
-[Trabalhos AV2](#trabalhos-da-av2) · [Desempenho](#desempenho-medido) · [Paradigmas](#paradigmas-do-imperativo-à-orientação-a-objetos) · [Redes neurais](#redes-neurais-perceptron-e-adaline) · [Executar](#executar-localmente) · [Apresentação](docs/apresentacao/README.md) · [Entregas das disciplinas](docs/entregas.md)
+[Objetivos](#objetivos-deste-projeto) · [Desempenho](#desempenho-medido) · [Paradigmas](#paradigmas-do-imperativo-à-orientação-a-objetos) · [Redes neurais](#redes-neurais-perceptron-e-adaline) · [Executar](#executar-localmente) · [Apresentação](docs/apresentacao/README.md) · [Entregas das disciplinas](docs/entregas.md)
 
 </div>
 
@@ -19,18 +19,17 @@ O laboratório simula veículos e pedestres em um cruzamento com duas faixas por
 
 **O modo Automático é o destaque da demonstração de desempenho:** obteve a menor espera média e a menor fila média nos três cenários avaliados. Os modos Regras e Rede neural permitem estudar como diferentes representações e critérios produzem decisões.
 
-## Trabalhos da AV2
+## Objetivos deste projeto
 
-Este repositório reúne as entregas da AV2 de duas disciplinas. As duas usam o mesmo laboratório, mas cada uma tem sua entrega principal:
+O laboratório foi construído para atender a três frentes de estudo. Cada uma tem seu objetivo e sua parte principal no código:
 
-| Disciplina | O que o professor pediu | Onde está no projeto | Seminário (10 min) |
-| --- | --- | --- | --- |
-| **Paradigmas de Programação** | Partir de um código imperativo, analisá-lo e propor uma versão orientada a objetos, explicando classes, responsabilidades, relações e o que mudou | [imperativo.py](controladores/imperativo.py) → [orientado_objetos.py](controladores/orientado_objetos.py), com a análise em [Do imperativo à OO](docs/apresentacao/imperativo_para_oo.md) | [Roteiro de falas (PDF)](docs/apresentacao/roteiros/roteiro_paradigmas_falas.pdf) |
-| **Redes Neurais Artificiais** | Implementar Perceptron e Adaline só com NumPy e Matplotlib, treinar para reproduzir um cálculo e comparar o aprendizado | [Notebook AND](experimento_neural/and_perceptron_adaline.ipynb), com estudos da taxa η e do cálculo `y = 2x₁ + 3x₂ − 1` | [Roteiro de falas (PDF)](docs/apresentacao/roteiros/roteiro_redes_neurais_falas.pdf) |
+| Disciplina | Objetivo | Onde está no projeto |
+| --- | --- | --- |
+| **Paradigmas de Programação** | Reorganizar a decisão dos semáforos do estilo imperativo para a orientação a objetos, com classes, responsabilidades e relações bem definidas | [imperativo.py](controladores/imperativo.py) → [orientado_objetos.py](controladores/orientado_objetos.py), com a análise em [Do imperativo à OO](docs/apresentacao/imperativo_para_oo.md) |
+| **Redes Neurais Artificiais** | Implementar Perceptron e Adaline do zero, só com NumPy e Matplotlib, e comparar como cada um aprende | [Notebook AND](experimento_neural/and_perceptron_adaline.ipynb), com estudos da taxa η e do cálculo `y = 2x₁ + 3x₂ − 1` |
+| **Atividades Práticas Interdisciplinares de Extensão III** | Propor soluções modernas para uma cidade inteligente | Modo [Automático](#automático-controle-orientado-ao-fluxo), que teve a menor espera e a menor fila nos três cenários, com até **43,9%** menos espera que a política imperativa ([motor_python/transito.py](motor_python/transito.py)) |
 
-**Grupo:** Caio Simões, José Antônio e Pedro Garcia apresentam os dois seminários juntos. Caio apresenta os slides 1 a 4, José Antônio os slides 5 a 7 e Pedro os slides 8 a 11. As trocas acontecem em 3:20 e 6:40. O professor de Redes Neurais autorizou o trio, embora o enunciado preveja trabalho individual ou em dupla.
-
-O [índice das entregas](docs/entregas.md) liga cada item dos enunciados ao arquivo, à célula do notebook ou ao teste correspondente. As versões OO e imperativa tomam sempre a mesma decisão (16 casos, 500 estados aleatórios e uma execução completa em [test_paradigmas.py](tests/test_paradigmas.py)), e a mudança não alterou o desempenho do trânsito: os 45 ensaios continuaram idênticos.
+O [índice das entregas](docs/entregas.md) relaciona cada objetivo aos arquivos, às células do notebook e aos testes. A versão OO toma sempre a mesma decisão que a imperativa (16 casos, 500 estados aleatórios e uma execução completa em [test_paradigmas.py](tests/test_paradigmas.py)), e a refatoração não alterou o desempenho do trânsito: os 45 ensaios continuaram idênticos.
 
 ## Automático: controle orientado ao fluxo
 
@@ -383,4 +382,4 @@ A simulação continua sem clientes conectados. Há reinício e aceleração; pa
 
 ---
 
-Desenvolvido por [Caio Simões Martins](https://github.com/C4ioSimoes). Seminários da AV2 apresentados por Caio Simões, José Antônio e Pedro Garcia.
+Desenvolvido por [Caio Simões Martins](https://github.com/C4ioSimoes).
