@@ -62,6 +62,17 @@ def test_politica_e_desempates_com_resultados_esperados(pedidos, config, fase, c
     assert saida.proposta.acao == ('aguardar' if fase is None else 'transicionar')
 
 
+def test_oo_regras_sao_polimorficas_e_injetaveis():
+    from controladores.orientado_objetos import DemandaDaFase, PoliticaPrioridades, Regra, RegraVolume
+    with pytest.raises(TypeError):
+        Regra()
+    entrada = estado(pedido('N', 'ambulancia', 90, True), pedido('L', instante=95), pedido('O', instante=95))
+    demandas = [DemandaDaFase(f, entrada.solicitacoes, entrada.tempo) for f in entrada.fases]
+    so_volume = PoliticaPrioridades((RegraVolume(),))
+    escolhida = so_volume.selecionar(tuple(so_volume.avaliar(d, entrada) for d in demandas))
+    assert (escolhida.fase, escolhida.criterio) == ('F-LO', 'maior_demanda')
+
+
 def test_planeja_fase_inadmissivel_sem_confundir_prioridade_com_permissao(logico):
     fases = tuple(replace(f, admissivel=False, bloqueio='Ocupação conflitante.') for f in FASES)
     saida = decidir(estado(pedido('L', 'ambulancia', 90, True), fases=fases), logico)

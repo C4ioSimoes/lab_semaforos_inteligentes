@@ -1,6 +1,6 @@
 # Quatro paradigmas
 
-Para apresentar, siga o [roteiro de Paradigmas](../docs/apresentacao/paradigmas.md).
+Para apresentar, comece por [Do imperativo à orientação a objetos](../docs/apresentacao/imperativo_para_oo.md); o [roteiro comparativo](../docs/apresentacao/paradigmas.md) cobre funcional e lógico.
 Comece por `contratos.py`, depois leia os quatro arquivos abaixo.
 
 Quatro implementações independentes da política `prioridades_demanda_v1`:
@@ -8,7 +8,7 @@ Quatro implementações independentes da política `prioridades_demanda_v1`:
 | Arquivo | Organização da avaliação e seleção |
 | --- | --- |
 | `imperativo.py` | Varre fases e solicitações com laços, variáveis locais e condicionais; seleciona a menor chave explicitamente. |
-| `orientado_objetos.py` | `DemandaDaFase` encapsula solicitações e idade; regras de emergência, espera, ônibus e volume avaliam o domínio; `PoliticaPrioridades` coordena a seleção. |
+| `orientado_objetos.py` | `DemandaDaFase` encapsula solicitações e idade; subclasses da classe abstrata `Regra` (emergência, espera, ônibus e volume) avaliam o domínio; `PoliticaPrioridades` recebe as regras em ordem e coordena a seleção. |
 | `logico.pl` | Fatos de precedência, regras de demanda/admissibilidade/conflito e consulta determinística; MQI persistente em `adaptador_prolog.py`. |
 | `funcional.py` | Funções puras `avaliar_fase` e `decidir`, composição com `map`, `filter`, `partial` e tuplas imutáveis. A classe é apenas adaptador. |
 

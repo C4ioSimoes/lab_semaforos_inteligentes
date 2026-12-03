@@ -6,14 +6,14 @@ A interface usa os nomes **Regras** (paradigmas), **Rede neural** e **Automátic
 
 ## 1. Paradigmas da programação
 
-O enunciado pede o mesmo problema em quatro paradigmas e dá prioridade à análise comparativa. As quatro implementações existentes foram preservadas: recebem o mesmo estado, aplicam a mesma ordem de prioridades e produzem propostas equivalentes. Aplicar um controlador nesta aba volta ao modo Paradigmas e aos tempos originais de 10 s de atendimento. A baseline fixa é uma referência adicional, não um quinto paradigma equivalente.
+O enunciado pede a reorganização de uma solução imperativa em uma versão orientada a objetos; essa análise está em [Do imperativo à orientação a objetos](apresentacao/imperativo_para_oo.md). Como complemento, o mesmo problema também foi escrito nos paradigmas funcional e lógico. As quatro implementações recebem o mesmo estado, aplicam a mesma ordem de prioridades e produzem propostas equivalentes. Aplicar um controlador nesta aba volta ao modo Paradigmas e aos tempos originais de 10 s de atendimento. A baseline fixa é uma referência adicional, não um quinto paradigma equivalente.
 
 | Dimensão | Imperativo | Orientado a objetos | Funcional | Lógico |
 |---|---|---|---|---|
 | Arquivo | `controladores/imperativo.py` | `controladores/orientado_objetos.py` | `controladores/funcional.py` | `controladores/logico.pl` |
 | Representação do problema | Variáveis, laços e condicionais | Objetos de demanda, regras e política | Transformações de dados imutáveis | Fatos, relações e regras |
 | Encontrar demanda | Acumula quantidade e pedidos mais antigos em um laço | `DemandaDaFase` encapsula os pedidos da fase | `filter`, `map`, `min` e tuplas | `include`, `maplist` e predicados |
-| Prioridades | Cadeia de `if/elif` | Classes `RegraEmergencia`, `RegraEspera`, `RegraOnibus`, `RegraVolume` | Tupla ordenada de condições e funções puras | `prioridade/7` e fatos `precedencia/2` |
+| Prioridades | Cadeia de `if/elif` | Subclasses de `Regra`: `RegraEmergencia`, `RegraEspera`, `RegraOnibus`, `RegraVolume` | Tupla ordenada de condições e funções puras | `prioridade/7` e fatos `precedencia/2` |
 | Seleção | Atualiza a variável `melhor` | `PoliticaPrioridades.selecionar` | `min` com uma chave | `findall` e `keysort` |
 | Onde é confortável | Seguir uma decisão passo a passo | Acrescentar e organizar regras de domínio | Testar e compor transformações sem efeitos colaterais | Expressar relações, elegibilidade e precedência |
 | Onde exige cuidado | Alterar vários acumuladores sem inconsistência | Mais classes e indireções para uma política pequena | Expressões compostas podem dificultar a leitura de iniciantes | Ordem das cláusulas, cortes e integração Python/Prolog |
@@ -27,7 +27,7 @@ No imperativo, explique como `emergencia` é acumulada e vira a primeira chave. 
 
 ### Análise de uma mudança
 
-Para inserir uma prioridade nova, o imperativo ganha um ramo e, possivelmente, um acumulador; o OO ganha uma regra e sua posição na lista; o funcional ganha uma condição/transformação; o lógico ganha cláusulas e precedência. Em todos os casos é preciso decidir a posição da nova regra e testar empates. Objetos facilitam separar responsabilidades, mas custam estrutura. Funções puras facilitam testes, mas não eliminam a complexidade do domínio. Prolog aproxima o código das relações, porém a ordem das regras e o protocolo entre processos precisam ser explicados. Nenhum desses estilos é automaticamente superior para todo problema.
+Para inserir uma prioridade nova, o imperativo ganha um ramo e, possivelmente, um acumulador; o OO ganha uma subclasse de `Regra` e sua posição na tupla passada a `PoliticaPrioridades`; o funcional ganha uma condição/transformação; o lógico ganha cláusulas e precedência. Em todos os casos é preciso decidir a posição da nova regra e testar empates. Objetos facilitam separar responsabilidades, mas custam estrutura. Funções puras facilitam testes, mas não eliminam a complexidade do domínio. Prolog aproxima o código das relações, porém a ordem das regras e o protocolo entre processos precisam ser explicados. Nenhum desses estilos é automaticamente superior para todo problema.
 
 A evidência está em `tests/test_paradigmas.py` e `tests/test_prolog.py`: prioridades, empates, estados aleatórios, independência da ordem de entrada e execuções completas equivalentes. Os testes de equivalência demonstram a política; não são um benchmark de tempo de CPU entre linguagens.
 

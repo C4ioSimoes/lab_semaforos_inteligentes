@@ -1,6 +1,8 @@
-# Paradigmas da Programação
+# Paradigmas da Programação — comparação complementar
 
-O enunciado pede um problema implementado em quatro paradigmas e valoriza a análise comparativa. O problema escolhido é decidir a próxima fase de atendimento de um cruzamento.
+O enunciado pede partir de uma solução **imperativa**, analisá-la e propor uma versão **orientada a objetos**, explicando classes, responsabilidades, relações e o que mudou na estrutura. Esse é o foco da avaliação e está em **[Do imperativo à orientação a objetos](imperativo_para_oo.md)**. Apresente esse documento primeiro.
+
+Este roteiro é complementar. Ele mostra o mesmo problema, a escolha da próxima fase de atendimento de um cruzamento, também nos paradigmas funcional e lógico, para ampliar a discussão se houver tempo.
 
 ## 1. Explique a regra comum
 
@@ -14,7 +16,7 @@ Cada implementação recebe o mesmo estado e devolve uma proposta: manter, trans
 | --- | --- | --- |
 | 1 | [contratos.py](../../controladores/contratos.py) | `Estado` e `Decisao`: entrada e saída comuns, com dados imutáveis |
 | 2 | [imperativo.py](../../controladores/imperativo.py) | `ControladorImperativo.propor`: laços, acumuladores e `if/elif` |
-| 3 | [orientado_objetos.py](../../controladores/orientado_objetos.py) | `DemandaDaFase`, `RegraEmergencia` e `PoliticaPrioridades` |
+| 3 | [orientado_objetos.py](../../controladores/orientado_objetos.py) | `DemandaDaFase`, `Regra` e subclasses, `PoliticaPrioridades` ([análise detalhada](imperativo_para_oo.md)) |
 | 4 | [funcional.py](../../controladores/funcional.py) | `avaliar_fase` e `decidir`: transformação de dados sem alterar a entrada |
 | 5 | [logico.pl](../../controladores/logico.pl) | `precedencia/2`, `prioridade/7` e `escolher/3` |
 
@@ -38,7 +40,7 @@ Uma classe com `propor` não torna toda a solução orientada a objetos: no func
 Pergunta para orientar a comparação: “Como incluir uma nova prioridade?”
 
 - No imperativo, acrescentar a condição e os dados necessários ao laço.
-- No OO, criar uma regra e definir sua posição em `PoliticaPrioridades`.
+- No OO, criar uma subclasse de `Regra` e passá-la, na posição desejada, ao construtor de `PoliticaPrioridades`.
 - No funcional, acrescentar uma condição e sua chave em `avaliar_fase`.
 - No lógico, declarar a precedência e a cláusula correspondente em `prioridade/7`.
 

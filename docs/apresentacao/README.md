@@ -6,8 +6,10 @@ O laboratório simula um cruzamento. O Python controla o tempo, os participantes
 
 | Disciplina | Roteiro | Código principal |
 | --- | --- | --- |
-| Paradigmas da Programação | [Paradigmas](paradigmas.md) | Os quatro controladores em `controladores/` |
-| Redes Neurais Artificiais | [Redes neurais](redes_neurais.md) | O notebook em `experimento_neural/` |
+| Paradigmas da Programação | [Roteiro de slides e falas](roteiro_paradigmas.md) ([PDF](roteiros/roteiro_paradigmas_falas.pdf)), [Do imperativo à OO](imperativo_para_oo.md) (análise) e [comparação com funcional e lógico](paradigmas.md) | `imperativo.py` e `orientado_objetos.py` em `controladores/` |
+| Redes Neurais Artificiais | [Redes neurais](redes_neurais.md) e [roteiro de falas em PDF](roteiros/roteiro_redes_neurais_falas.pdf) | O notebook em `experimento_neural/` |
+
+Os dois seminários duram 10 minutos e são apresentados por Caio Simões (slides 1 a 4), José Antônio (5 a 7) e Pedro Garcia (8 a 11). Cada PDF traz a divisão, o tempo de cada slide, as falas, os slides reserva e as perguntas prováveis.
 
 Os roteiros usam os dois enunciados fornecidos como referência. Eles não acrescentam exigências às disciplinas. A extensão de trânsito pode ser mostrada ao final, se houver tempo.
 
@@ -23,7 +25,7 @@ O [índice das entregas](../entregas.md) relaciona cada requisito às células d
 
 ## Como explicar o conjunto
 
-“O problema é escolher qual grupo deve receber atendimento no cruzamento. Escrevemos a mesma política em quatro paradigmas. Em um experimento separado, implementamos Perceptron e Adaline para aprender a porta AND. O motor reúne essas partes e valida as mudanças dos sinais.”
+“O problema é escolher qual grupo deve receber atendimento no cruzamento. Partimos de uma solução imperativa e a reorganizamos em orientação a objetos; como complemento, a mesma política também foi escrita nos paradigmas funcional e lógico. Em um experimento separado, implementamos Perceptron e Adaline para aprender a porta AND. O motor reúne essas partes e valida as mudanças dos sinais.”
 
 O modo **Rede neural** da interface usa outro treinamento, voltado a preferências entre fases. O exercício obrigatório da AND aparece em **Regras → Para estudar: lógica AND**. Os dois usam arquivos de pesos diferentes.
 

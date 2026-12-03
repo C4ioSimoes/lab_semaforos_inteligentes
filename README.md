@@ -9,7 +9,7 @@
 ![Three.js](https://img.shields.io/badge/Three.js-3D-222222?logo=threedotjs&logoColor=white)
 ![Prolog](https://img.shields.io/badge/SWI--Prolog-L%C3%B3gica-B33B2E)
 
-[Desempenho](#desempenho-medido) · [Paradigmas](#quatro-paradigmas-o-mesmo-problema) · [Redes neurais](#redes-neurais-perceptron-e-adaline) · [Executar](#executar-localmente) · [Apresentação](docs/apresentacao/README.md) · [Entregas das disciplinas](docs/entregas.md)
+[Trabalhos AV2](#trabalhos-da-av2) · [Desempenho](#desempenho-medido) · [Paradigmas](#paradigmas-do-imperativo-à-orientação-a-objetos) · [Redes neurais](#redes-neurais-perceptron-e-adaline) · [Executar](#executar-localmente) · [Apresentação](docs/apresentacao/README.md) · [Entregas das disciplinas](docs/entregas.md)
 
 </div>
 
@@ -18,6 +18,19 @@
 O laboratório simula veículos e pedestres em um cruzamento com duas faixas por sentido. O motor Python mantém o relógio, as filas, os sinais e as métricas. O navegador apresenta uma cena 3D em tela cheia, com controles de demanda, pedestres e velocidade de 1× a 24×.
 
 **O modo Automático é o destaque da demonstração de desempenho:** obteve a menor espera média e a menor fila média nos três cenários avaliados. Os modos Regras e Rede neural permitem estudar como diferentes representações e critérios produzem decisões.
+
+## Trabalhos da AV2
+
+Este repositório reúne as entregas da AV2 de duas disciplinas. As duas usam o mesmo laboratório, mas cada uma tem sua entrega principal:
+
+| Disciplina | O que o professor pediu | Onde está no projeto | Seminário (10 min) |
+| --- | --- | --- | --- |
+| **Paradigmas de Programação** | Partir de um código imperativo, analisá-lo e propor uma versão orientada a objetos, explicando classes, responsabilidades, relações e o que mudou | [imperativo.py](controladores/imperativo.py) → [orientado_objetos.py](controladores/orientado_objetos.py), com a análise em [Do imperativo à OO](docs/apresentacao/imperativo_para_oo.md) | [Roteiro de falas (PDF)](docs/apresentacao/roteiros/roteiro_paradigmas_falas.pdf) |
+| **Redes Neurais Artificiais** | Implementar Perceptron e Adaline só com NumPy e Matplotlib, treinar para reproduzir um cálculo e comparar o aprendizado | [Notebook AND](experimento_neural/and_perceptron_adaline.ipynb), com estudos da taxa η e do cálculo `y = 2x₁ + 3x₂ − 1` | [Roteiro de falas (PDF)](docs/apresentacao/roteiros/roteiro_redes_neurais_falas.pdf) |
+
+**Grupo:** Caio Simões, José Antônio e Pedro Garcia apresentam os dois seminários juntos. Caio apresenta os slides 1 a 4, José Antônio os slides 5 a 7 e Pedro os slides 8 a 11. As trocas acontecem em 3:20 e 6:40. O professor de Redes Neurais autorizou o trio, embora o enunciado preveja trabalho individual ou em dupla.
+
+O [índice das entregas](docs/entregas.md) liga cada item dos enunciados ao arquivo, à célula do notebook ou ao teste correspondente. As versões OO e imperativa tomam sempre a mesma decisão (16 casos, 500 estados aleatórios e uma execução completa em [test_paradigmas.py](tests/test_paradigmas.py)), e a mudança não alterou o desempenho do trânsito: os 45 ensaios continuaram idênticos.
 
 ## Automático: controle orientado ao fluxo
 
@@ -84,9 +97,11 @@ Os comandos atualizam os resultados, o relatório e a cópia consultada pela int
 
 </details>
 
-## Quatro paradigmas: o mesmo problema
+## Paradigmas: do imperativo à orientação a objetos
 
-O problema é **escolher a próxima fase de atendimento**. As quatro implementações recebem o mesmo estado imutável e devolvem uma proposta: `manter`, `transicionar` ou `aguardar`.
+O problema é **escolher a próxima fase de atendimento**. O trabalho parte da solução imperativa em [imperativo.py](controladores/imperativo.py) e a reorganiza em orientação a objetos em [orientado_objetos.py](controladores/orientado_objetos.py). A análise completa, com classes, responsabilidades, diagrama de relações, o que mudou e por quê, está em **[Do imperativo à orientação a objetos](docs/apresentacao/imperativo_para_oo.md)**.
+
+Como complemento, a mesma política também foi escrita nos paradigmas funcional e lógico. As quatro implementações recebem o mesmo estado imutável e devolvem uma proposta: `manter`, `transicionar` ou `aguardar`.
 
 A política `prioridades_demanda_v1` considera emergência, espera acima do limite, prioridade opcional de ônibus e maior demanda. Os desempates são determinísticos. A máquina semafórica compartilhada valida os tempos e as ocupações antes de executar qualquer proposta.
 
@@ -97,7 +112,7 @@ A política `prioridades_demanda_v1` considera emergência, espera acima do limi
 | **Funcional** | Funções puras filtram, transformam e selecionam dados imutáveis | Testar decisões isoladas e compor transformações | Ler expressões compostas e acompanhar as chaves de seleção | [funcional.py](controladores/funcional.py) |
 | **Lógico** | Fatos de precedência e predicados descrevem condições e relações em Prolog | Expressar elegibilidade, conflitos e prioridades como regras | Entender ordem das cláusulas, cortes e comunicação entre processos | [logico.pl](controladores/logico.pl) |
 
-No OO, `DemandaDaFase`, as classes de regras e `PoliticaPrioridades` dividem o trabalho. No funcional, `avaliar_fase` e `decidir` fazem os cálculos; a classe existente serve apenas de adaptador. No lógico, a decisão é calculada em Prolog: o [adaptador Python](controladores/adaptador_prolog.py) transporta o estado e valida a resposta.
+No OO, `DemandaDaFase` encapsula os pedidos de cada fase, as subclasses da classe abstrata `Regra` implementam as prioridades e `PoliticaPrioridades` as aplica na ordem recebida. No funcional, `avaliar_fase` e `decidir` fazem os cálculos; a classe existente serve apenas de adaptador. No lógico, a decisão é calculada em Prolog: o [adaptador Python](controladores/adaptador_prolog.py) transporta o estado e valida a resposta.
 
 **Exemplo comum:** uma ambulância com emergência solicitada em L/O tem precedência sobre uma fila comum maior em N/S. Todas as implementações devem propor o mesmo destino. Uma travessia conflitante em andamento continua protegida pelo motor.
 
@@ -109,7 +124,7 @@ A seleção de uma fase pode ser tratada como transformação de um estado em um
 
 | Mudança no problema | Imperativo | Orientado a objetos | Funcional | Lógico |
 | --- | --- | --- | --- | --- |
-| Acrescentar uma prioridade | Novo ramo e, se necessário, acumulador | Nova regra na sequência da política | Nova condição e chave de seleção | Nova cláusula e fato de precedência |
+| Acrescentar uma prioridade | Novo ramo e, se necessário, acumulador | Nova subclasse de `Regra` na tupla da política | Nova condição e chave de seleção | Nova cláusula e fato de precedência |
 | Explicar por que uma fase venceu | Acompanhar variáveis e comparações | Acompanhar demanda, regra e selecionador | Examinar os valores de cada transformação | Acompanhar predicados e a chave ordenada |
 | Preservar equivalência | Conferir os ramos e desempates | Conferir ordem das regras e contratos | Conferir composição e ausência de efeitos | Conferir ordem das cláusulas, cortes e desempates |
 
@@ -117,7 +132,7 @@ O imperativo é direto para esta política curta, mas suas variáveis ficam mais
 
 A escolha do paradigma não muda, por si só, a eficiência do trânsito: aqui as quatro versões seguem a mesma política. Os ganhos do **Automático** vêm de outra política de atendimento e de seus tempos variáveis, e não de uma superioridade automática de um estilo de programação.
 
-[Contrato e desempates](controladores/README.md) · [Roteiro para apresentar Paradigmas](docs/apresentacao/paradigmas.md)
+[Do imperativo à OO](docs/apresentacao/imperativo_para_oo.md) · [Contrato e desempates](controladores/README.md) · [Comparação com funcional e lógico](docs/apresentacao/paradigmas.md)
 
 ## Redes neurais: Perceptron e Adaline
 
@@ -155,7 +170,7 @@ A AND é linearmente separável para classificação, mas seus quatro alvos bipo
 
 A fronteira de decisão de ambos é `w₀ + w₁x₁ + w₂x₂ = 0`. Os [pesos exportados](pesos_neurais.json) preservam a precisão completa: no Perceptron, uma entrada ficou muito próxima da fronteira, e arredondar o bias pode mudar sua classificação.
 
-O [notebook](experimento_neural/and_perceptron_adaline.ipynb) reúne treinamento, métricas por época, tabela de pesos, retas, comparação e predição interativa com tratamento de entradas inválidas. No laboratório, **Regras → Para estudar: lógica AND** usa pedido de atendimento e admissibilidade como entradas; os modelos reproduzem a conjunção que define elegibilidade.
+O [notebook](experimento_neural/and_perceptron_adaline.ipynb) reúne treinamento, métricas por época, tabela de pesos, retas, comparação e predição interativa com tratamento de entradas inválidas. Dois estudos complementares mostram o efeito da taxa η no Adaline (com η = 0,01 o SSE cai em todas as épocas e chega a 1,0001, perto do mínimo teórico 1) e o Adaline reproduzindo o cálculo `y = 2x₁ + 3x₂ − 1`, com pesos aprendidos ≈ [−1, 2, 3]. No laboratório, **Regras → Para estudar: lógica AND** usa pedido de atendimento e admissibilidade como entradas; os modelos reproduzem a conjunção que define elegibilidade.
 
 #### Pesos finais e retas de decisão
 
@@ -341,7 +356,7 @@ Trocar o controlador durante uma sessão acumula resultados de políticas difere
 
 ## Verificação
 
-A verificação reúne **370 testes do back-end**, **15 testes independentes do experimento AND** e **34 testes de navegador**, todos aprovados. A compilação de produção da interface também passou. O treinamento aplicado reproduziu os pesos existentes, e os resultados atuais vêm dos 45 ensaios registrados em [docs/verificacao.md](docs/verificacao.md).
+A verificação reúne **371 testes do back-end**, **16 testes independentes do experimento neural** e **34 testes de navegador**, todos aprovados. A compilação de produção da interface também passou. O treinamento aplicado reproduziu os pesos existentes, e os resultados atuais vêm dos 45 ensaios registrados em [docs/verificacao.md](docs/verificacao.md).
 
 ```bash
 # Motor e controladores; requer SWI-Prolog
@@ -368,4 +383,4 @@ A simulação continua sem clientes conectados. Há reinício e aceleração; pa
 
 ---
 
-Desenvolvido por [Caio Simões Martins](https://github.com/C4ioSimoes).
+Desenvolvido por [Caio Simões Martins](https://github.com/C4ioSimoes). Seminários da AV2 apresentados por Caio Simões, José Antônio e Pedro Garcia.

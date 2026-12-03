@@ -211,11 +211,26 @@ class TestExperimentoNeural(unittest.TestCase):
                 destino = self.ns["salvar_pesos_neurais"](self.ns["documento"], ns["ARQUIVO_PESOS"])
                 self.assertEqual(json.loads(destino.read_text(encoding="utf-8")), self.ns["documento"])
 
+    def test_estudos_complementares_taxa_e_calculo(self):
+        estudo = self.ns["estudo_taxas"]
+        self.assertEqual(set(estudo), {0.1, 0.05, 0.01})
+        menor = [h["sse"] for h in estudo[0.01]["historico"]]
+        # Taxa pequena: queda em todas as épocas e SSE perto do mínimo teórico 1.
+        self.assertTrue(all(b < a for a, b in zip(menor, menor[1:])))
+        self.assertLess(menor[-1] - 1, 1e-3)
+        oscilacoes = [h["sse"] for h in estudo[0.1]["historico"]]
+        self.assertGreater(sum(b > a for a, b in zip(oscilacoes, oscilacoes[1:])), 0)
+        # Padrões inalterados: o estudo não muda o treinamento exportado.
+        self.assertEqual(estudo[0.1]["historico"][:100], self.ns["adaline"]["historico"])
+        calculo = self.ns["adaline_calculo"]
+        np.testing.assert_allclose(calculo["pesos"], [-1, 2, 3], atol=1e-4)
+        self.assertAlmostEqual(float(np.dot(calculo["pesos"], [1, .25, .75])), 1.75, places=5)
+
     def test_comparacao_e_figuras_exportadas(self):
         linhas = (self.ns["ARTEFATOS"] / "comparacao.txt").read_text(encoding="utf-8").splitlines()
         self.assertTrue(10 <= len(linhas) <= 15)
         self.assertIn("100 épocas", "\n".join(linhas))
-        for figura in ("curvas_aprendizado", "tabela_pesos", "retas_decisao"):
+        for figura in ("curvas_aprendizado", "tabela_pesos", "retas_decisao", "taxas_adaline", "calculo_adaline"):
             self.assertTrue((self.ns["ARTEFATOS"] / f"{figura}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
             self.assertIn("<svg", (self.ns["ARTEFATOS"] / f"{figura}.svg").read_text(encoding="utf-8"))
 

@@ -2,7 +2,8 @@
 
 Abra [and_perceptron_adaline.ipynb](and_perceptron_adaline.ipynb). O notebook é
 independente do laboratório e contém treinamento manual, resultados executados,
-gráficos, tabela, comparação em Markdown de 13 linhas, exportação JSON e um laço interativo para ambos os modelos.
+gráficos, tabela, comparação em Markdown de 13 linhas, exportação JSON, dois estudos complementares
+(efeito da taxa η no Adaline e Adaline reproduzindo `y = 2x1 + 3x2 − 1`) e um laço interativo para ambos os modelos.
 As únicas bibliotecas importadas pelo experimento são **NumPy e Matplotlib**,
 além de módulos da biblioteca padrão do Python. Nenhum modelo pronto é utilizado.
 
@@ -51,7 +52,7 @@ python verificar_experimento.py
 apenas a célula de teclado, marcada `interativa`. O código do experimento não
 importa Jupyter. `verificar_experimento.py` exercita também o laço conjunto com
 entradas programadas, casos inválidos, `sair` e fim da entrada; grava artefatos
-de teste somente em pasta temporária. Os 15 testes usam biblioteca padrão,
+de teste somente em pasta temporária. Os 16 testes usam biblioteca padrão,
 NumPy e Matplotlib e não precisam de Jupyter ou do motor.
 
 `requirements.txt` fixa as dependências numéricas e gráficas, incluindo suas
@@ -94,6 +95,18 @@ Por isso, a tabela arredonda apenas a apresentação; o JSON conserva todos os
 dígitos necessários ao round-trip de `float64`. O validador detecta essa divergência.
 O resultado numérico observado não representa uma margem robusta de separação.
 
+### Estudos complementares
+
+Executados depois da exportação, sem alterar `pesos_neurais.json`:
+
+| Estudo | Resultado |
+| --- | --- |
+| Adaline na AND, η = 0,1 / 0,05 / 0,01, até 1.000 épocas | Para em 145 / 259 / 748 épocas; SSE final 1,0185 / 1,0041 / 1,0001; 100 / 147 / 0 aumentos de SSE; 4/4 acertos em todos |
+| Adaline aprendendo `y = 2x1 + 3x2 − 1` (9 amostras, η = 0,1) | 139 épocas; pesos ≈ `[-1, 2, 3]`; erro < 1e−6 em entradas fora do treino |
+
+O mínimo teórico do SSE na AND bipolar com saída linear é 1, em `w = [-1,5; 1; 1]`.
+Taxa alta oscila em torno desse mínimo; taxa baixa converge de forma monotônica, porém mais devagar.
+
 ## Arquivos produzidos
 
 - [pesos_neurais.json](../pesos_neurais.json): pesos completos, metadados e históricos, na raiz do projeto.
@@ -102,6 +115,8 @@ O resultado numérico observado não representa uma margem robusta de separaçã
 - [Tabela de pesos](artefatos/tabela_pesos.png): pesos, épocas e equações das retas.
 - [Retas de decisão](artefatos/retas_decisao.png): fronteiras e as quatro amostras.
 - [Comparação acadêmica](artefatos/comparacao.txt): 13 linhas geradas dos resultados.
+- [Efeito da taxa](artefatos/taxas_adaline.png): SSE do Adaline com η = 0,1, 0,05 e 0,01, até 1.000 épocas.
+- [Cálculo aritmético](artefatos/calculo_adaline.png): SSE do Adaline aprendendo `y = 2x1 + 3x2 − 1`.
 
 Todas as figuras também são exportadas em SVG para o relatório. Ao abrir pela
 raiz ou pela pasta do experimento, as figuras são gravadas em

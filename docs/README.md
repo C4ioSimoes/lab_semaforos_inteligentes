@@ -5,7 +5,8 @@ Para apresentar o trabalho, comece pelo [roteiro de apresentação](apresentacao
 | Preciso consultar | Documento |
 | --- | --- |
 | Encontrar cada item pedido nos dois enunciados | [Entregas das disciplinas](entregas.md) |
-| O mesmo problema nos quatro paradigmas | [Apresentação de Paradigmas](apresentacao/paradigmas.md) |
+| Reorganização do imperativo para orientação a objetos | [Do imperativo à OO](apresentacao/imperativo_para_oo.md) |
+| O mesmo problema também em funcional e lógico | [Comparação de paradigmas](apresentacao/paradigmas.md) |
 | Perceptron, Adaline e a porta AND | [Apresentação de Redes Neurais](apresentacao/redes_neurais.md) |
 | Valores usados atualmente e onde estão definidos | [Parâmetros](parametros.md) |
 | A função de cada arquivo do servidor | [Mapa do back-end](../motor_python/README.md) |

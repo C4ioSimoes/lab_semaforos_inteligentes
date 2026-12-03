@@ -8,6 +8,8 @@ Arquivos produzidos pelo [notebook](../and_perceptron_adaline.ipynb), com os pes
 | [tabela_pesos.png](tabela_pesos.png) | Pesos finais, épocas e equações das retas |
 | [retas_decisao.png](retas_decisao.png) | Separação das quatro combinações da AND |
 | [comparacao.txt](comparacao.txt) | Comparação dos modelos em 13 linhas |
+| [taxas_adaline.png](taxas_adaline.png) | Estudo complementar: efeito da taxa η no SSE do Adaline |
+| [calculo_adaline.png](calculo_adaline.png) | Estudo complementar: Adaline reproduzindo `y = 2x1 + 3x2 − 1` |
 
 Cada figura tem também uma versão SVG para ampliar sem perder definição. PNG e SVG apresentam o mesmo resultado. Os números exibidos podem estar arredondados; os cálculos usam a precisão completa do JSON.
 

@@ -94,3 +94,31 @@ Os resultados anteriores à correção estão em
 SHA-256 dos resultados após a correção: `fcd8e222b0921d4dd8715f06f5d607255eef39b9ed47a8039a3eb7912463d5c2`.
 
 Assinatura agregada do motor e dos controladores após a correção, calculada pelo mesmo procedimento: `f8dcaecc4262f780f5437785f64042bd35e3ee816911c68b693fb2467b072856`.
+
+## Revisão de 25/11/2026: conformidade com os enunciados
+
+Ajustes feitos depois de uma auditoria contra os enunciados AV2 das duas disciplinas, aplicados sobre a correção de prioridade de emergência acima.
+
+**Paradigmas de Programação.** O enunciado avalia a reorganização de uma solução imperativa em orientação a objetos. Mudanças:
+
+- Novo documento central: [Do imperativo à orientação a objetos](apresentacao/imperativo_para_oo.md), com a análise da versão original, as classes e responsabilidades, os diagramas de classes e de sequência, o mapa do que mudou e as justificativas.
+- Em `controladores/orientado_objetos.py`, a classe abstrata `Regra` passou a ser a base das quatro regras, e `PoliticaPrioridades` passou a aceitar as regras pelo construtor (o padrão é o mesmo de antes). As decisões não mudaram.
+- Novo teste `test_oo_regras_sao_polimorficas_e_injetaveis`. Roteiros e índices agora apresentam primeiro o caminho imperativo → OO.
+- Novo [roteiro de slides e falas](apresentacao/roteiro_paradigmas.md) para três integrantes; [entregas.md](entregas.md) atualizado para os enunciados AV2.
+
+**Redes Neurais Artificiais.** No notebook:
+
+- identificação de curso, disciplina, turma e autor;
+- texto desatualizado corrigido;
+- dois estudos complementares, executados depois da exportação: efeito da taxa η no Adaline e o Adaline reproduzindo `y = 2x1 + 3x2 − 1`.
+
+`treinar_adaline` ganhou parâmetros opcionais. Com os valores padrão, o treinamento continua idêntico, e `pesos_neurais.json` permaneceu byte a byte igual ao anterior.
+
+| Verificação | Resultado |
+| --- | --- |
+| `.venv/bin/python -m pytest -q` | 371 testes passaram |
+| `experimento_neural/.venv/bin/python experimento_neural/verificar_experimento.py` | 16 testes passaram |
+| `pesos_neurais.json` após reexecutar o notebook | Idêntico ao anterior (SHA-256 `7b2e721d…`) |
+| 45 ensaios de trânsito (`comparar.py`, sementes 42, 73 e 101), gravados em pasta temporária | Idênticos a `experimento_transito/resultados.json` (SHA-256 `fcd8e222…`) |
+
+A nova assinatura agregada dos arquivos `.py` e `.pl` de `motor_python/` e `controladores/`, calculada como acima, é `f3df9d2a1cd70c713773ab1fea37975ec5c266f4e2c9159183c07534958f19ea`. A interface não foi alterada, e os testes de navegador não foram repetidos.

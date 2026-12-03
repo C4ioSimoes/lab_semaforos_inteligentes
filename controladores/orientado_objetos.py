@@ -1,4 +1,9 @@
-"""Domínio encapsulado: demanda de fase, regras e coordenação da política."""
+"""Domínio encapsulado: demanda de fase, regras e coordenação da política.
+
+Versão orientada a objetos do algoritmo de imperativo.py. O mapa de classes,
+responsabilidades e relações está em docs/apresentacao/imperativo_para_oo.md.
+"""
+from abc import ABC, abstractmethod
 from .contratos import Avaliacao, Decisao, Estado, Proposta
 
 
@@ -23,7 +28,15 @@ class DemandaDaFase:
         return max(0, round(self._tempo - instante, 6)) if instante is not None else 0
 
 
-class RegraEmergencia:
+class Regra(ABC):
+    """Uma prioridade da política: devolve a chave de ordenação ou None se não se aplica."""
+    criterio: str
+
+    @abstractmethod
+    def avaliar(self, demanda, estado): ...
+
+
+class RegraEmergencia(Regra):
     criterio = 'emergencia'
 
     def avaliar(self, demanda, estado):
@@ -32,7 +45,7 @@ class RegraEmergencia:
             return (0, instante, 0., demanda.fase.id)
 
 
-class RegraEspera:
+class RegraEspera(Regra):
     criterio = 'limiar_espera'
 
     def avaliar(self, demanda, estado):
@@ -40,7 +53,7 @@ class RegraEspera:
             return (1, -demanda.espera, 0., demanda.fase.id)
 
 
-class RegraOnibus:
+class RegraOnibus(Regra):
     criterio = 'onibus'
 
     def avaliar(self, demanda, estado):
@@ -49,7 +62,7 @@ class RegraOnibus:
             return (2, instante, 0., demanda.fase.id)
 
 
-class RegraVolume:
+class RegraVolume(Regra):
     criterio = 'maior_demanda'
 
     def avaliar(self, demanda, estado):
@@ -57,8 +70,11 @@ class RegraVolume:
 
 
 class PoliticaPrioridades:
-    def __init__(self):
-        self._regras = (RegraEmergencia(), RegraEspera(), RegraOnibus(), RegraVolume())
+    """Aplica as regras na ordem recebida; a primeira que se aplica define a chave."""
+
+    def __init__(self, regras=None):
+        self._regras = tuple(regras) if regras is not None else (
+            RegraEmergencia(), RegraEspera(), RegraOnibus(), RegraVolume())
 
     def avaliar(self, demanda, estado):
         criterio, chave = 'sem_demanda', (4, 0., 0., demanda.fase.id)
